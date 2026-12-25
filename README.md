@@ -25,6 +25,17 @@ layer (`DEVICE_VIEWER_LAYERS`, layer contract 0.2.0):
 - the **Gamepad** preferences tab remaps buttons (Rebind captures the next
   press) and sets the debounce timings; `MICRODROP_GAMEPAD_*` environment
   variables still override the stored values
+- **Help ▸ Tutorials ▸ Gamepad Tutorial** explains all of it to lab users
+
+Good to know:
+
+- Select clears the lit electrodes, then has the DropBot drive and measure
+  every channel, with high voltage on even when realtime mode is off.
+- Rebind waits 10 s for a press and needs a controller attached. A captured
+  button is saved at once.
+- Two actions can share a button; only the log warns about it.
+- Only the first controller is used. It can be plugged in at any time;
+  **Reconnect controller** on the Gamepad tab looks for it again.
 
 Needs a Microdrop whose device viewer provides layer contract 0.2.0 (the
 release that removed its built-in gamepad, #783). With any other contract
@@ -37,6 +48,15 @@ To get the gamepad back after upgrading Microdrop, open **Browse Plugins**,
 install `gamepad-microdrop-plugin` from the `microdrop-plugins` channel, and
 enable the `gamepad_ui` group. That group toggle replaces the old
 `gamepad_enabled` preference.
+
+## Tutorial page
+
+`gamepad_controls/resources/gamepad.src.html` is the source of the built
+`gamepad.html`; commit both. Rebuild from MicroDrop's `src`:
+
+```bash
+pixi run python -m examples.tutorials.build_tutorial <path to gamepad.src.html>
+```
 
 ## Build
 

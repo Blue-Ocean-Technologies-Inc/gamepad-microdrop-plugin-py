@@ -10,9 +10,15 @@
 
 """Constants for the gamepad_controls plugin."""
 
+# Standard library imports.
+from pathlib import Path
+
 # This module's package.
 PKG = ".".join(__name__.split(".")[:-1])
 PKG_name = PKG.title().replace("_", " ")
+
+#: Built tutorial page (Help > Tutorials); its source is gamepad.src.html.
+GAMEPAD_TUTORIAL_HTML_PATH = Path(__file__).parent / "resources" / "gamepad.html"
 
 # Preferences node of this plugin. Microdrop's device viewer moves the
 # gamepad_* keys it used to own onto this node once (#783), so this must

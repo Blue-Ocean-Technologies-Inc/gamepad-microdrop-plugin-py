@@ -18,9 +18,10 @@ from traits.api import Instance, List
 # Microdrop package imports.
 from device_viewer.consts import DEVICE_VIEWER_LAYERS
 from microdrop_status_bar.consts import STATUS_BAR_ICONS
+from user_help_plugin.consts import TUTORIAL_ORDER_REFERENCE, TUTORIALS, TutorialEntry
 
 # Local imports.
-from .consts import PKG, PKG_name
+from .consts import GAMEPAD_TUTORIAL_HTML_PATH, PKG, PKG_name
 
 # Logger import.
 from logger.logger_service import get_logger
@@ -54,6 +55,9 @@ class GamepadControlsPlugin(Plugin):
     preferences_panes = List(contributes_to=PREFERENCES_PANES)
     preferences_categories = List(contributes_to=PREFERENCES_CATEGORIES)
 
+    #: This plugin's Help > Tutorials entry.
+    tutorials = List(contributes_to=TUTORIALS)
+
     #: The layer mounted on the device viewer; None while none is.
     live_layer = Instance("gamepad_controls.layer.GamepadLayer")
 
@@ -80,6 +84,15 @@ class GamepadControlsPlugin(Plugin):
         from .preferences import gamepad_tab
 
         return [gamepad_tab]
+
+    def _tutorials_default(self):
+        return [
+            TutorialEntry(
+                title="Gamepad Tutorial",
+                path=GAMEPAD_TUTORIAL_HTML_PATH,
+                order=TUTORIAL_ORDER_REFERENCE + 5,
+            )
+        ]
 
     def request_button_capture(self, action):
         """Bind the live gamepad's next button press to ``action``."""
