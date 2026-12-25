@@ -50,8 +50,8 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
   <li class="step">
     <figure class="step-panel"><svg viewBox="0 0 300 150" role="img" aria-label="The Tools menu with Manage Plugins, then the Gamepad UI group ticked"><rect x="0.5" y="0.5" width="299" height="149" rx="6" fill="var(--surface)" stroke="var(--line)"/><rect x="12" y="12" width="60" height="22" rx="3" fill="var(--surface-2)" stroke="var(--line)"/><text x="42" y="27" text-anchor="middle">Tools</text><rect x="12" y="38" width="130" height="22" rx="3" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="20" y="53">Manage Plugins…</text><rect x="12" y="84" width="276" height="44" rx="4" fill="var(--surface-2)" stroke="var(--line)"/><rect x="22" y="99" width="14" height="14" rx="2" fill="var(--accent)"/><path d="M25 106l3 3 6-6" fill="none" stroke="var(--bg)" stroke-width="2"/><text x="44" y="110">Gamepad UI (…)</text></svg></figure>
     <div class="step-text"><h4><span class="step-n">1</span>Install and enable the plugin</h4>
-    <p>Open <span class="ui">Tools ▸ Manage Plugins…</span>. Install <code>gamepad-microdrop-plugin</code> with
-    <span class="ui">Install Plugin…</span> if it is not there yet. Tick the group whose name starts with
+    <p>Open <span class="ui">Tools ▸ Manage Plugins…</span>. If <code>gamepad-microdrop-plugin</code> is not there yet,
+    click <span class="ui">Browse Plugins…</span> and install it. Tick the group whose name starts with
     <span class="ui">Gamepad UI</span> and apply.</p></div>
   </li>
   <li class="step">
@@ -63,20 +63,22 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
   <li class="step">
     <figure class="step-panel"><svg viewBox="0 0 300 150" role="img" aria-label="Three electrodes lit in a row of seven"><rect x="0.5" y="0.5" width="299" height="149" rx="6" fill="var(--surface)" stroke="var(--line)"/><g stroke="var(--electrode-edge)" fill="var(--surface-2)"><rect x="24" y="56" width="34" height="34"/><rect x="60" y="56" width="34" height="34" fill="var(--electrode-on)"/><rect x="96" y="56" width="34" height="34" fill="var(--electrode-on)"/><rect x="132" y="56" width="34" height="34" fill="var(--electrode-on)"/><rect x="168" y="56" width="34" height="34"/><rect x="204" y="56" width="34" height="34"/><rect x="240" y="56" width="34" height="34"/></g><text x="113" y="112" text-anchor="middle">lit, under the droplet</text></svg></figure>
     <div class="step-text"><h4><span class="step-n">3</span>Light the electrodes under your droplet</h4>
-    <p>Put the Device Viewer in an editing mode (<em>Edit</em>, <em>Draw</em> or <em>Merge</em>) and click the electrodes under
+    <p>Put the Device Viewer in an editing mode (<em>Edit</em> or <em>Draw</em>) and click the electrodes under
     the droplet. The controller moves whatever is lit.</p></div>
   </li>
   <li class="step">
     <figure class="step-panel"><svg viewBox="0 0 300 150" role="img" aria-label="The Start button switches Realtime on"><rect x="0.5" y="0.5" width="299" height="149" rx="6" fill="var(--surface)" stroke="var(--line)"/><rect x="30" y="62" width="70" height="26" rx="13" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/><text x="65" y="80" text-anchor="middle">Start</text><path d="M112 75h50m-8-6l8 6-8 6" fill="none" stroke="var(--accent)" stroke-width="2"/><rect x="174" y="58" width="108" height="34" rx="4" fill="var(--surface-2)" stroke="var(--ok)" stroke-width="2"/><text x="228" y="80" text-anchor="middle">Realtime ON</text></svg></figure>
     <div class="step-text"><h4><span class="step-n">4</span>Press Start: high voltage goes on</h4>
-    <p>The DropBot must be connected. The status bar says <span class="ui">Realtime mode: ON</span>. Every lit electrode gets
-    the voltage at once, so check what is lit first.</p></div>
+    <p>The DropBot must be connected. Every lit electrode gets the voltage at once, so check what is lit first. The status bar
+    then says <span class="ui">Realtime mode: ON</span>. If it says OFF, Realtime was already on and you switched it off: press
+    Start again.</p></div>
   </li>
   <li class="step">
     <figure class="step-panel"><svg viewBox="0 0 300 150" role="img" aria-label="A D-pad with its right arrow highlighted, and a droplet moving right"><rect x="0.5" y="0.5" width="299" height="149" rx="6" fill="var(--surface)" stroke="var(--line)"/><g fill="var(--surface-2)" stroke="var(--line)"><rect x="56" y="32" width="28" height="28" rx="3"/><rect x="56" y="88" width="28" height="28" rx="3"/><rect x="28" y="60" width="28" height="28" rx="3"/><rect x="84" y="60" width="28" height="28" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/></g><text x="98" y="79" text-anchor="middle">▶</text><circle cx="172" cy="74" r="16" fill="none" stroke="var(--blue)" stroke-dasharray="4 3"/><path d="M192 74h28m-8-6l8 6-8 6" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="244" cy="74" r="16" fill="var(--blue)"/></svg></figure>
     <div class="step-text"><h4><span class="step-n">5</span>Press the D-pad</h4>
     <p>One press moves the lit electrodes one place. Release and press again for the next step; holding the D-pad down does not
-    repeat. Press <strong>Start</strong> again when you are done, to switch the high voltage off.</p></div>
+    repeat. Press <strong>Start</strong> again when you are done, to switch the high voltage off. Check that the status bar says
+    <span class="ui">Realtime mode: OFF</span>.</p></div>
   </li>
 </ol>
 </section>
@@ -88,7 +90,7 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
   <p>A small practice chip with two droplets. The left one is on lit electrodes. The right one is <strong>parked</strong>: it
   sits there, but nothing under it is lit.</p>
   <figure data-demo="pad" data-title="Move, split and merge" aria-label="Practice controller and chip">
-    <p><strong>Try:</strong> press ▶ twice. Then hold B, press ▶ twice to split and ◀ twice to merge.
+    <p><strong>Try:</strong> press ▶ twice. Then hold B, press ▶ twice to split and ◀ three times to merge.
     <strong>Notice</strong> what Select does to the parked droplet.</p>
     <div class="gp-wrap">
       <svg class="chip" viewBox="0 0 232 132" tabindex="0" role="img" aria-label="Practice chip. Use the arrow keys here, or the controller buttons."></svg>
@@ -191,7 +193,8 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
   <h3>Split and merge</h3>
   <p>Pulls the lit electrodes apart into two halves. The opposite direction brings them back.</p>
   <div data-what><p>The first press picks left-right or up-down. On an unrotated view, right or down pulls apart, and left or up
-  goes one step back. An odd number of electrodes first loses its middle one. For an even number, one half moves first. A single
+  goes one step back. An odd number of electrodes first loses its middle one. When you go back, the middle one lights again only
+  after one extra press. For an even number, one half moves first. A single
   electrode is replaced by its two neighbours.</p></div>
   <div data-read><p>Letting go of B ends the split. Next time you hold B, a new split starts from what is lit then, so merge
   <strong>before</strong> you let go.</p></div>
@@ -292,8 +295,10 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
 <section data-term id="shared-button" data-where="Button mapping">
   <h3>Two actions on one button</h3>
   <p>MicroDrop lets you do this and shows <strong>no warning</strong>. Compare the six numbers after a change.</p>
-  <div data-what><p>If Clear, Find liquid or Realtime share a button, only the first in that order works. If one of them shares a
-  button with Split, Add or Remove, you can get both: holding the button to split could also clear the chip first.</p></div>
+  <div data-what><p>If Clear, Find liquid or Realtime share a button, only the first in that order works. If Clear or
+  Find liquid shares a button with Split, Add or Remove, you get both: holding the button to split could also clear the chip
+  first. If Realtime shares a button with Split, Add or Remove, <strong>Start stops working</strong>: you cannot switch the high
+  voltage off with the controller.</p></div>
 </section>
 
 <section data-term id="reconnect" data-where="Button mapping">
@@ -372,7 +377,7 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
     <tr id="trouble-debounce"><td><span class="ui">Pad: MOVE … (debounce 0.70s)</span></td><td>You pressed again too soon.</td><td>Press
     more slowly, or lower <a href="#timing">the waiting time</a>.</td></tr>
     <tr id="trouble-mode"><td>The message says MOVE, but nothing moves</td><td>The Device Viewer is not in an editing mode, or there
-    is no electrode on that side.</td><td>Switch to Edit, Draw or Merge.</td></tr>
+    is no electrode on that side.</td><td>Switch to Edit or Draw.</td></tr>
     <tr id="trouble-droplet"><td>Electrodes move, the droplet does not</td><td>Realtime is off.</td><td>Press Start. Check that the
     lit electrodes touch the droplet.</td></tr>
     <tr id="trouble-timeout"><td><span class="ui">Gamepad: rebind of 'clear' cancelled (timeout)</span></td><td>No button was pressed
@@ -381,8 +386,10 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
     clicked Rebind without a controller.</td><td>Get a green icon first. Then click Rebind again.</td></tr>
     <tr id="trouble-wrong-button"><td>A button does the wrong job</td><td>Your controller numbers its buttons differently, or two
     actions share one.</td><td>Rebind it and compare the numbers.</td></tr>
-    <tr id="trouble-find"><td>Select switches everything off and nothing lights</td><td>No liquid was found, or the DropBot is not
-    connected.</td><td>Connect the DropBot. Light the electrodes again by hand.</td></tr>
+    <tr id="trouble-find"><td>Select switches everything off and nothing lights</td><td>No liquid was found, the DropBot is not
+      connected, or the measurement failed. No message tells you which.</td><td>Check the DropBot connection. Light the electrodes
+      again by hand. After a failed measurement high voltage can still be on: switch the DropBot off before you touch the
+      chip.</td></tr>
     <tr id="trouble-no-channels"><td><span class="ui">Find liquid: no enabled channels</span></td><td>Every channel of the device is
     disabled, or no electrode has a channel.</td><td>Enable the channels you need, or load a device whose electrodes have
     channels.</td></tr>
@@ -514,7 +521,7 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
 
     function startSplit(axis) {
       var pos = axis === "h" ? "right" : "down";
-      split = { axis: axis, base: lit.slice(), history: [], parts: groups(lit).map(function (group) {
+      split = { axis: axis, base: lit.slice(), history: [], started: false, parts: groups(lit).map(function (group) {
         var ids = group.sort(function (a, b) { return along(a, pos) - along(b, pos); });
         var n = ids.length, mid = Math.floor(n / 2);
         return { n: n, a: n === 1 ? ids : ids.slice(0, mid), b: n === 1 ? ids : ids.slice(n % 2 ? mid + 1 : mid) };
@@ -532,13 +539,21 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
       if (!split || split.axis !== axis) { startSplit(axis); }
 
       if (d === neg) {
-        if (!split.history.length) { return "Already whole. Press " + (axis === "h" ? "▶" : "▼") + " to pull apart."; }
+        var whole = "Merged: the droplet is whole again.";
+        if (!split.history.length) {
+          var missing = split.base.length > lit.length;
+          lit = split.base.slice();
+          startSplit(axis);
+          return missing ? whole : "Already whole. Press " + (axis === "h" ? "▶" : "▼") + " to pull apart.";
+        }
         split.parts = split.history.pop();
-        lit = split.history.length ? joined() : split.base.slice();
-        return split.history.length ? "The halves came one step closer." : "Merged: the droplet is whole again.";
+        lit = joined();
+        if (split.history.length) { return "The halves came one step closer."; }
+        return split.base.length > lit.length ? "The middle electrode is still off. Press once more to light it." : whole;
       }
 
-      var first = !split.history.length;
+      var first = !split.started;
+      split.started = true;
       split.history.push(split.parts);
       var text = "The halves moved one step further apart.";
       split.parts = split.parts.map(function (part) {
