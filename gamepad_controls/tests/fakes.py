@@ -14,7 +14,7 @@
 from types import SimpleNamespace
 
 # Enthought library imports.
-from traits.api import Bool, Dict, HasTraits, Instance, Int, List, provides
+from traits.api import Bool, Dict, HasTraits, Instance, Int, List, Set, provides
 
 # Microdrop package imports.
 from device_viewer.consts import IElectrodeStepping
@@ -127,6 +127,7 @@ class FakeElectrodes(HasTraits):
     """The ``Electrodes`` members the gamepad touches."""
 
     channels_electrode_ids_map = Dict()
+    disabled_channels = Set(Int)
 
     #: How often the gamepad cleared the actuated electrodes.
     cleared = Int(0)

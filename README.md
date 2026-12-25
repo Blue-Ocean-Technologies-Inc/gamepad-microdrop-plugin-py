@@ -20,7 +20,8 @@ Adds a game controller to Microdrop's device viewer, as a device viewer
 layer (`DEVICE_VIEWER_LAYERS`, layer contract 0.2.0):
 
 - D-pad: step the actuated electrodes (hold B: split, Y: add, X: remove)
-- A: clear all electrodes; Select: find liquid; Start: toggle realtime mode
+- A: clear all electrodes; Select: find liquid on the enabled channels;
+  Start: toggle realtime mode
 - a joystick icon in the status bar shows the controller state
 - the **Gamepad** preferences tab remaps buttons (Rebind captures the next
   press) and sets the debounce timings; `MICRODROP_GAMEPAD_*` environment

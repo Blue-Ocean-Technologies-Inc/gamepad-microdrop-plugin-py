@@ -14,6 +14,9 @@
 import json
 import sys
 
+# Third-party imports.
+import pytest
+
 # Microdrop package imports.
 from dropbot_controller.consts import DETECT_DROPLETS
 from gamepad_controls.consts import GAMEPAD_BTN_FIND, GAMEPAD_POLL_INTERVAL_MS
@@ -31,6 +34,18 @@ def _service(context):
         preferences=GamepadPreferences(preferences=context.preferences),
         stepping=context.stepping,
     )
+
+
+@pytest.fixture
+def published(monkeypatch):
+    messages = []
+    monkeypatch.setattr(
+        gamepad_interaction_service,
+        "publish_message",
+        lambda topic, message: messages.append((topic, message)),
+    )
+
+    return messages
 
 
 def test_importing_the_service_leaves_pygame_unloaded():
@@ -91,21 +106,65 @@ def test_a_captured_button_is_stored_on_the_plugin_node(fake_pygame, context):
     service.cleanup()
 
 
-def test_find_liquid_asks_for_droplets_on_every_channel(
+def test_a_capture_without_a_controller_is_refused(fake_pygame, context):
+    fake_pygame.joystick.count = 0
+    service = _service(context)
+
+    assert service.begin_button_capture("split") is False
+    assert service._capture_action == ""
+
+    service.cleanup()
+
+
+def test_the_ignored_press_message_shows_the_exact_waiting_time(
     fake_pygame, context, monkeypatch
 ):
-    published = []
-    monkeypatch.setattr(
-        gamepad_interaction_service,
-        "publish_message",
-        lambda topic, message: published.append((topic, message)),
-    )
-    context.model.electrodes.channels_electrode_ids_map = {3: ["e3"], 7: ["e7"]}
+    service = _service(context)
+    service._dpad_debounce_move_split_s = 0.3
+    shown = []
+    monkeypatch.setattr(service, "_set_hud", shown.append)
+
+    service._handle_pygame_hat((0, 1))
+    service._handle_pygame_hat((0, 1))
+
+    assert shown[-1].endswith("(debounce 0.30s)")
+
+    service.cleanup()
+
+
+def test_find_liquid_asks_for_droplets_on_every_enabled_channel(
+    fake_pygame, context, published
+):
+    electrodes = context.model.electrodes
+    electrodes.channels_electrode_ids_map = {
+        3: ["e3"],
+        None: ["unassigned"],
+        5: ["e5"],
+        7: ["e7"],
+    }
+    electrodes.disabled_channels = {5}
     service = _service(context)
 
     service._handle_pygame_button(GAMEPAD_BTN_FIND, pressed=True)
 
     assert published == [(DETECT_DROPLETS, json.dumps([3, 7]))]
-    assert context.model.electrodes.cleared == 1
+    assert electrodes.cleared == 1
+
+    service.cleanup()
+
+
+def test_find_liquid_without_an_enabled_channel_does_nothing(
+    fake_pygame, context, published
+):
+    """An empty request would make the backend scan every channel."""
+    electrodes = context.model.electrodes
+    electrodes.channels_electrode_ids_map = {None: ["unassigned"], 5: ["e5"]}
+    electrodes.disabled_channels = {5}
+    service = _service(context)
+
+    service._handle_pygame_button(GAMEPAD_BTN_FIND, pressed=True)
+
+    assert published == []
+    assert electrodes.cleared == 0
 
     service.cleanup()

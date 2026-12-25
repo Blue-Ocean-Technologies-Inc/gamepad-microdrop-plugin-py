@@ -34,6 +34,7 @@ from .consts import (
     GAMEPAD_DEBOUNCE_FIND_S,
     GAMEPAD_DEBOUNCE_MOVE_SPLIT_S,
     GAMEPAD_DEBOUNCE_REALTIME_S,
+    NO_CONTROLLER_PROMPT_TIMEOUT_MS,
     PREFERENCES_PATH,
     RECONNECT_PROMPT_TIMEOUT_MS,
 )
@@ -168,7 +169,8 @@ class GamepadPreferencesPane(PreferencesPane):
 
     category = gamepad_tab.id
 
-    #: Arm a capture on the live gamepad: ``request_button_capture(action)``.
+    #: Arm a capture on the live gamepad: ``request_button_capture(action)``
+    #: returns whether a button press is now awaited.
     request_button_capture = Callable()
 
     #: Re-attempt controller acquisition on the live gamepad.
@@ -191,12 +193,19 @@ class GamepadPreferencesPane(PreferencesPane):
     def _request_capture(self, event):
         action = REBIND_ACTIONS[event.name]
 
+        if not self.request_button_capture(action):
+            self._show_prompt(
+                "No controller is connected to MicroDrop, so nothing can be assigned.",
+                NO_CONTROLLER_PROMPT_TIMEOUT_MS,
+            )
+
+            return
+
         self._show_prompt(
             f"Press a gamepad button to assign to '{action}'… "
             f"(no press within ~10s cancels)",
             CAPTURE_PROMPT_TIMEOUT_MS,
         )
-        self.request_button_capture(action)
 
     @observe("_model:reconnect_gamepad")
     def _request_reconnect(self, event):
