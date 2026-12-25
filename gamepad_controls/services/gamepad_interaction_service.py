@@ -540,23 +540,29 @@ class GamepadInteractionService(HasTraits):
     #: How long a pending capture request waits for a button press (seconds).
     _CAPTURE_TIMEOUT_S = 10.0
 
-    def begin_button_capture(self, action: str) -> None:
+    def begin_button_capture(self, action: str) -> bool:
         """Arm capture mode: the next button press binds to ``action``.
 
         Called through the plugin when the user clicks a "Rebind" button on
-        the Gamepad preferences tab.
+        the Gamepad preferences tab. Returns whether a press is now awaited:
+        False without a controller attached.
         """
         action = (action or "").strip()
+
         if action not in self._GAMEPAD_ACTIONS:
             logger.warning(f"gamepad capture: unknown action {action!r}")
-            return
+            return False
+
         if not self._pygame_enabled:
             logger.info(f"gamepad capture: no controller attached, ignoring {action!r}")
-            return
+            return False
+
         self._capture_action = action
         self._capture_deadline = time.monotonic() + self._CAPTURE_TIMEOUT_S
         self._set_hud(f"Gamepad: press a button to assign to '{action}'…")
         logger.info(f"gamepad capture armed for action {action!r}")
+
+        return True
 
     def _finish_button_capture(self, btn: int) -> None:
         """Bind the captured ``btn`` to the pending action and persist it."""
@@ -767,14 +773,7 @@ class GamepadInteractionService(HasTraits):
                 logger.debug("find-liquid debounced")
                 return
             self._last_find_liquid_ts = now
-            self.model.electrodes.clear_electrode_states()
-            self.stepping.reset_split_state()
-            publish_message(
-                topic=DETECT_DROPLETS,
-                message=json.dumps(
-                    list(self.model.electrodes.channels_electrode_ids_map.keys())
-                ),
-            )
+            self._find_liquid()
             return
 
         # Hold modifiers (B=split, Y=add, X=remove) are intentionally NOT
@@ -794,6 +793,29 @@ class GamepadInteractionService(HasTraits):
             self._last_realtime_toggle_ts = now
             self._toggle_realtime_mode()
             return
+
+    def _find_liquid(self) -> None:
+        """Clear the electrodes, then ask the backend to find liquid on the
+        device's enabled channels."""
+        electrodes = self.model.electrodes
+
+        # Electrodes with no channel assigned are mapped under None.
+        channels = [
+            channel
+            for channel in electrodes.channels_electrode_ids_map
+            if channel is not None and channel not in electrodes.disabled_channels
+        ]
+
+        # An empty request means "every channel" to the backends.
+        if not channels:
+            self._set_hud("Find liquid: no enabled channels")
+            logger.info("Gamepad: find liquid skipped, no enabled channels")
+
+            return
+
+        electrodes.clear_electrode_states()
+        self.stepping.reset_split_state()
+        publish_message(topic=DETECT_DROPLETS, message=json.dumps(channels))
 
     def _handle_pygame_hat(self, value: tuple[int, int]) -> None:
         x, y = value
@@ -859,7 +881,7 @@ class GamepadInteractionService(HasTraits):
             )
             self._set_hud(
                 f"Pad: {mode} {direction}->{mapped_direction} "
-                f"(debounce {debounce_s:.0f}s)"
+                f"(debounce {debounce_s:.2f}s)"
             )
             return
         self._last_dpad_action_ts = now

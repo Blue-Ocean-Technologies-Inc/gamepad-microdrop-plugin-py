@@ -51,9 +51,10 @@ GAMEPAD_AXIS_THRESHOLD = 0.6  # analog-stick-as-D-pad activation threshold
 GAMEPAD_POLL_INTERVAL_MS = 10
 GAMEPAD_IDLE_POLL_INTERVAL_MS = 500
 
-# How long the Gamepad tab shows its capture / reconnect prompt. A capture
-# waits ~10 s for a press; a reconnect's result shows on the status-bar icon.
+# How long the Gamepad tab shows its prompts. A capture waits ~10 s for a
+# press; a reconnect's result shows on the status-bar icon.
 CAPTURE_PROMPT_TIMEOUT_MS = 11000
+NO_CONTROLLER_PROMPT_TIMEOUT_MS = 5000
 RECONNECT_PROMPT_TIMEOUT_MS = 2500
 
 # The gamepad publishes dropbot_controller topics (DETECT_DROPLETS,

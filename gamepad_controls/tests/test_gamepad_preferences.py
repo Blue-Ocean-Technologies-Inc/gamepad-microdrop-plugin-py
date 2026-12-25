@@ -39,9 +39,14 @@ def requests():
 
 @pytest.fixture
 def pane(preferences, requests):
+    def request_button_capture(action):
+        requests.append(("capture", action))
+
+        return True
+
     pane = GamepadPreferencesPane(
         model=GamepadPreferences(preferences=preferences),
-        request_button_capture=lambda action: requests.append(("capture", action)),
+        request_button_capture=request_button_capture,
         request_reconnect=lambda: requests.append(("reconnect", None)),
     )
 
@@ -66,6 +71,14 @@ def test_rebind_asks_the_live_gamepad_for_a_capture(pane, requests):
 
     assert requests == [("capture", "split")]
     assert "assign to 'split'" in pane._model.capture_prompt_
+
+
+def test_rebind_without_a_controller_says_so(pane):
+    pane.request_button_capture = lambda action: False
+
+    pane._model.rebind_split = True
+
+    assert "No controller is connected" in pane._model.capture_prompt_
 
 
 def test_reconnect_asks_the_live_gamepad_to_reconnect(pane, requests):

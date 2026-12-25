@@ -82,11 +82,14 @@ class GamepadControlsPlugin(Plugin):
         return [gamepad_tab]
 
     def request_button_capture(self, action):
-        """Bind the live gamepad's next button press to ``action``."""
+        """Bind the live gamepad's next button press to ``action``.
+
+        Returns whether a press is now awaited: False without a mounted layer
+        or an attached controller.
+        """
         service = self._live_service("button capture")
 
-        if service is not None:
-            service.begin_button_capture(action)
+        return service is not None and service.begin_button_capture(action)
 
     def request_reconnect(self):
         """Have the live gamepad re-attempt controller acquisition."""

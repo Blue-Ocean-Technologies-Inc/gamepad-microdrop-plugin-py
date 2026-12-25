@@ -46,7 +46,7 @@ def test_rebind_on_the_gamepad_tab_reaches_the_live_gamepad(
 
 def test_requests_with_no_gamepad_mounted_are_ignored(plugin, caplog):
     with caplog.at_level(logging.INFO, logger="gamepad_controls.plugin"):
-        plugin.request_button_capture("split")
+        assert plugin.request_button_capture("split") is False
         plugin.request_reconnect()
 
     assert plugin.live_layer is None
