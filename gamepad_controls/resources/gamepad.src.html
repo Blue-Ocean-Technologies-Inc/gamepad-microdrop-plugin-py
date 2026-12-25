@@ -157,8 +157,8 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
   <div data-what><p><strong>MOVE</strong> is the action: MOVE, SPLIT, ADD or REMOVE. The first direction is what you pressed;
   the second is the direction on the unrotated chip. <strong>axis</strong> is H (left-right) or V (up-down).
   <strong>active</strong> is how many electrodes were lit before the step.</p></div>
-  <div data-read><p>If it ends in <code>(debounce …s)</code>, the press came too soon and was ignored. The time shown is rounded
-  to whole seconds: 0.7 s reads as 1s and 0.3 s as 0s.</p></div>
+  <div data-read><p>If it ends in <code>(debounce …s)</code>, the press came too soon and was ignored. The number is the
+  <a href="#timing">waiting time</a> for that action, for example <code>(debounce 0.70s)</code>.</p></div>
 </section>
 </section>
 
@@ -228,9 +228,11 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
   <p><strong>Select switches high voltage on, even with Realtime off.</strong> It does two things, in this order:</p>
   <ol>
     <li>It <strong>clears every lit electrode</strong>. The droplet you were holding is let go.</li>
-    <li>It asks the DropBot to <strong>drive and measure every channel of the device</strong>, not just the ones you chose.
-    Channels you have disabled are skipped.</li>
+    <li>It asks the DropBot to <strong>drive and measure every enabled channel of the device</strong>, not just the ones you
+    chose. Disabled channels, and electrodes that have no channel, are skipped.</li>
   </ol>
+  <p>If the device has no enabled channel, Select does nothing. Your lit electrodes stay lit, and the message is
+  <span class="ui">Find liquid: no enabled channels</span>.</p>
   <p>There is no question first and no undo. Do not press Select when a droplet must be held in place.</p>
 </div>
 <section data-term id="find-liquid-steps" data-where="Select; same job as key F">
@@ -283,8 +285,8 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
   seconds</strong>. That press only sets the button; it does not do its usual job.</p></div>
   <div data-read><p>The tab asks <span class="ui">Press a gamepad button to assign to 'clear'… (no press within ~10s
   cancels)</span>. The new number then appears in the row. It is <strong>saved at once</strong>: Cancel does not undo it.</p></div>
-  <div data-when><p>A controller must be connected. Without one the tab shows the same prompt, but nothing is waiting for your
-  press. Check for a green icon first.</p></div>
+  <div data-when><p>A controller must be connected. Without one the tab shows <span class="ui">No controller is connected to
+  MicroDrop, so nothing can be assigned.</span> Get a green icon first, then click Rebind again.</p></div>
 </section>
 
 <section data-term id="shared-button" data-where="Button mapping">
@@ -367,7 +369,7 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
     device has been loaded yet.</td><td>Load a device and check the cable. Then click <a href="#reconnect">Reconnect controller</a>.</td></tr>
     <tr id="trouble-realtime"><td><span class="ui">Realtime mode: connect DropBot first</span></td><td>Start needs a connected
     DropBot.</td><td>Connect the DropBot and press Start again.</td></tr>
-    <tr id="trouble-debounce"><td><span class="ui">Pad: MOVE … (debounce 1s)</span></td><td>You pressed again too soon.</td><td>Press
+    <tr id="trouble-debounce"><td><span class="ui">Pad: MOVE … (debounce 0.70s)</span></td><td>You pressed again too soon.</td><td>Press
     more slowly, or lower <a href="#timing">the waiting time</a>.</td></tr>
     <tr id="trouble-mode"><td>The message says MOVE, but nothing moves</td><td>The Device Viewer is not in an editing mode, or there
     is no electrode on that side.</td><td>Switch to Edit, Draw or Merge.</td></tr>
@@ -375,12 +377,15 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
     lit electrodes touch the droplet.</td></tr>
     <tr id="trouble-timeout"><td><span class="ui">Gamepad: rebind of 'clear' cancelled (timeout)</span></td><td>No button was pressed
     within 10 seconds.</td><td>Click Rebind again.</td></tr>
-    <tr id="trouble-rebind"><td>The Rebind prompt shows, but your press does nothing</td><td>No controller is connected.</td><td>Get a
-    green icon first.</td></tr>
+    <tr id="trouble-rebind"><td><span class="ui">No controller is connected to MicroDrop, so nothing can be assigned.</span></td><td>You
+    clicked Rebind without a controller.</td><td>Get a green icon first. Then click Rebind again.</td></tr>
     <tr id="trouble-wrong-button"><td>A button does the wrong job</td><td>Your controller numbers its buttons differently, or two
     actions share one.</td><td>Rebind it and compare the numbers.</td></tr>
     <tr id="trouble-find"><td>Select switches everything off and nothing lights</td><td>No liquid was found, or the DropBot is not
     connected.</td><td>Connect the DropBot. Light the electrodes again by hand.</td></tr>
+    <tr id="trouble-no-channels"><td><span class="ui">Find liquid: no enabled channels</span></td><td>Every channel of the device is
+    disabled, or no electrode has a channel.</td><td>Enable the channels you need, or load a device whose electrodes have
+    channels.</td></tr>
   </tbody>
 </table></div>
 </section>
@@ -595,7 +600,7 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
         lit = liquid.slice();
         split = null;
         if (lit.length) { last = lit[0]; }
-        draw("Select cleared your electrodes, drove every channel with high voltage, then lit all the liquid it found. " +
+        draw("Select cleared your electrodes, drove every enabled channel with high voltage, then lit all the liquid it found. " +
           "The parked droplet is lit too, so the next D-pad press moves both" + (realtime ? "." : " sets of electrodes."));
       }
     };
@@ -647,7 +652,7 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
       var lit = stage === 0 ? HELD : stage === 3 && connected.checked ? liquid : [];
       paint(lit, liquid, stage === 2);
 
-      hv.textContent = stage === 2 ? "ON, across every channel"
+      hv.textContent = stage === 2 ? "ON, across every enabled channel"
         : !on ? "off" : stage === 1 ? "output on, but no electrode is lit"
         : stage === 3 ? "ON, on both droplets" : "ON, on your lit electrodes";
       hv.style.color = stage === 2 || (on && stage !== 1) ? "var(--warn)" : "var(--ok)";
@@ -655,7 +660,7 @@ p.gp-say { min-height: 3.2em; margin: 8px 0 0; max-width: 68ch; }
       say.textContent = [
         "You lit the electrodes under the left droplet. The right droplet is parked.",
         "First, everything you had lit is cleared. The left droplet is no longer held.",
-        "Then the DropBot measures every channel with high voltage on" + (on ? "." : ", although Realtime is off."),
+        "Then the DropBot measures every enabled channel with high voltage on" + (on ? "." : ", although Realtime is off."),
         !connected.checked ? "No DropBot, so nothing is measured. Your electrodes stay cleared."
           : on ? "Both droplets are lit and powered. The next D-pad press moves both."
           : "Both droplets are lit. The voltage is off again, because Realtime is off."

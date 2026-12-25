@@ -30,8 +30,11 @@ layer (`DEVICE_VIEWER_LAYERS`, layer contract 0.2.0):
 Good to know:
 
 - Select clears the lit electrodes, then has the DropBot drive and measure
-  every channel, with high voltage on even when realtime mode is off.
-- Rebind waits 10 s for a press and needs a controller attached. A captured
+  every enabled channel, with high voltage on even when realtime mode is off.
+  Electrodes with no channel are skipped. With no enabled channel it does
+  nothing and says so in the status bar.
+- Rebind waits 10 s for a press and needs a controller attached; without one
+  the tab says so. A captured
   button is saved at once.
 - Two actions can share a button; only the log warns about it.
 - Only the first controller is used. It can be plugged in at any time;
